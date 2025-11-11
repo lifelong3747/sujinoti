@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notzie</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --muted:#f1f2f4;
+      --muted-2:#f5f6f7;
+      --text:#161616;
+      --sub:#5a5f66;
+      --brand:#0f0f10;
+      --accent:#111;
+      --cta:#e2573f;
+      --card:#ffffff;
+      --shadow:0 12px 30px rgba(0,0,0,.12);
+      --radius:14px;
+      --radius-lg:20px;
+      --container:1180px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      overflow-x: hidden;
+    }
+    img{max-width:100%;display:block}
+
+    .container{max-width:var(--container);
+      margin:auto;
+      padding:0 24px}
+
+    /* Top bar */
+    .header-top{
+      border-bottom:1px solid #e5e7eb;
+      background:#fff;
+    }
+    .header-top .row{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      padding:12px 0;
+    }
+    .header-top .note{margin-right:auto;color:#555}
+    .btn{padding:8px 14px;
+      border-radius:10px;
+      border:1px solid #e1e1e1;
+      background:#fff;
+      cursor:pointer;
+      transition:.25s;
+      font-weight:600}
+    .btn:hover{transform:translateY(-1px);
+      box-shadow:var(--shadow)}
+    .btn--solid{background:#111;
+      color:#fff;
+      border-color:#111}
+    .icon{
+      display:inline-flex;
+      align-items:center;
+      gap:8px
+    }
+    .badge{
+      display:inline-grid;
+      place-items:center;
+      min-width:22px;
+      height:22px;
+      padding:0 6px;
+      border-radius:999px;
+      font-size:12px;
+      color:#fff;
+      background:#111
+    }
+
+    /* Main nav */
+    .header-main{
+      position:sticky;
+      top:0;z-index:50;
+      background:#fff;
+      border-bottom:1px solid #e5e7eb;
+    }
+    .nav{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      gap:20px;
+      padding:14px 0;
+    }
+    .nav-links{display:flex;
+      gap:22px;
+      align-items:center}
+    .nav-links a{color:#333;
+      text-decoration:none;
+      font-weight:600}
+    .nav-links a:hover{color:#000}
+
+    .logo{font-weight:900;
+      letter-spacing:.06em;
+      display:flex;
+      justify-content:center}
+    .logo span{
+      display:inline-block;
+      border:2px solid #111;
+      border-radius:10px;
+      padding:6px 10px;
+      font-size:14px
+    }
+
+    .nav-right{display:flex;
+      align-items:center;
+      gap:14px;
+      justify-content:flex-end}
+    .search{
+      position:relative;
+      flex:1;
+      min-width:240px;
+      max-width:340px
+    }
+    .search input{
+      width:100%;
+      padding:10px 40px 10px 16px;
+      border-radius:999px;
+      border:1px solid #d9dbe0;
+      background:var(--muted-2);
+      outline:none
+    }
+    .search svg{position:absolute;
+      right:12px;
+      top:50%;
+      transform:translateY(-50%);
+      width:18px;
+      height:18px;
+      opacity:.65}
+    .btn-contact{padding:10px 14px;
+      border-radius:12px;
+      background:#111;
+      color:#fff;
+      border:none;
+      font-weight:700}
+
+    /* Hero */
+    .hero{padding:56px 0}
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:40px;
+      align-items:center;
+    }
+    
+    .hero h1{
+      font-size: clamp(34px, 4vw, 56px);
+      line-height:1.05;
+      margin-bottom:12px;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+    .hero p{color:#61656b;max-width:560px;
+      margin-bottom:18px}
+    .btn-cta{background:#c53535;
+      color:#fff;
+      border:none;
+      border-radius:12px;
+      padding:12px 20px;
+      font-weight:700}
+    .btn-cta:hover{background:#c95844;
+      transform:translateY(-1px)}
+
+    .hero-media{position:relative}
+    .img-main{
+      width:100%;
+  max-width:520px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      margin-left:auto;
+    }
+    .img-small{
+      position:absolute;
+      right:18px;
+      top:26px;
+      width:32%;
+  max-width:180px;
+      border-radius:14px;
+      box-shadow:var(--shadow)
+    }
+    .quote{
+      position:absolute;
+      left:0;
+      right:0;
+      margin:0 auto;
+      bottom:-26px;
+      max-width:90%;
+      background:#fff;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+      padding:18px 22px;
+    }
+    .q-row{display:flex;
+      gap:14px;
+      align-items:center;
+      margin-top:14px}
+    .avatar{width:42px;
+      height:42px;
+      border-radius:99px;
+      display:grid;
+      place-items:center;
+      color:#faf8f8;
+      font-weight:800}
+
+      .roma{
+        height: 46px;
+        border-radius: 2px;
+      }
+
+    /* Bestsellers */
+    .bestsellers{background:#f3f4f6;
+      padding:64px 0;
+      margin-top:70px}
+    .bestsellers h2{
+      font-size: clamp(28px, 3vw, 40px);
+      margin-bottom:6px;
+      letter-spacing:-.02em
+    }
+    .bestsellers p{color:#61656b;
+      margin-bottom:30px}
+    .poster-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:32px;
+      align-items:start
+    }
+    @media (max-width: 560px){
+  .poster-grid {
+    grid-template-columns: 1fr;
+  }
+}
+    /* Poster slide-up animation */
+.poster {
+    opacity: 0;
+    transform: translateX(80px);
+    transition: 1.9s ease-out;
+}
+
+/* Hidden default */
+.poster {
+    opacity: 3;
+    transform: translateY(40px); /* right side */
+    transition: 0.9s ease-out;
+}
+
+/* Jab visible ho */
+.poster.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.poster:nth-child(1) {
+    transition-delay: 1.2s;
+}
+.poster:nth-child(2) {
+    transition-delay: 1.4s;
+}
+.poster:nth-child(3) {
+    transition-delay: 1.6s;
+}
+
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+    .poster{
+      position:relative;
+      background:#fff;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      padding:18px
+    }
+    .poster img{border-radius:12px}
+    .poster .num{
+      position:absolute;
+      left:18px;
+      top:18px;
+      font-size:40px;
+      font-weight:800;
+      color:#2a2e33;opacity:.3
+    }
+    .poster:hover{transform:translateY(-4px);transition:.25s}
+
+    /* CTA dark band */
+    .cta{
+      margin:60px 0;
+      border-radius:22px;
+      background:#0c0d0e;
+      color:#fff;
+      overflow:hidden
+    }
+    .cta .row{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:20px;
+      align-items:center
+    }
+    .cta .copy{padding:46px}
+    .cta h3{font-size: clamp(28px, 3.2vw, 44px);
+      line-height:1.1;
+      margin-bottom:10px}
+    .cta p{color:#b9bdc4;
+      margin-bottom:16px}
+    .cta .img-right{height:100%;
+      object-fit:cover}
+
+    /* Footer */
+    footer{background:#0f1114;
+      color:#e7eaee;
+      padding:56px 0}
+    .foot-grid{
+      display:grid;
+      grid-template-columns: 220px 1fr 320px;
+      gap:30px
+    }
+    footer h4{font-size:18px;
+      margin-bottom:14px}
+    .foot-links a{display:block;
+      text-decoration:none;
+      color:#cfd3d9;
+      padding:6px 0}
+    .foot-links a:hover{color:#fff}
+    .socials{display:flex;
+      gap:10px;
+      margin-top:12px}
+    .chip{width:40px;
+      height:40px;
+      border-radius:999px;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      color:#111;
+      font-weight:900}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .nav{grid-template-columns:1fr auto 1fr}
+      .hero-grid{grid-template-columns:1fr;
+        gap:22px}
+      .quote{position:relative;
+        bottom:auto;
+        margin-top:16px;
+        width:100%}
+      .poster-grid{grid-template-columns:1fr 1fr}
+      .cta .row{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:1fr}
+      .search{min-width:0;max-width:none}
+    }
+    @media (max-width: 560px){
+      .nav-links{display:none}
+      .poster-grid{grid-template-columns:1fr}
+      .header-top .row{flex-wrap:wrap}
+
+
+
+      
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- Top thin bar -->
+  <div class="header-top">
+    <div class="container">
+      <div class="row">
+        <div class="note">Once you've started, there's no turning back.</div>
+        <button class="btn icon">🛒 My Cart</button>
+        <button class="btn icon">🖤 <span class="badge">0</span> Wishlist</button>
+        <button class="btn">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <div class="header-main">
+    <div class="container">
+      <div class="nav">
+        <div class="nav-links">
+          <a href="#">Home</a><a href="https://www.notziestudio.com/shop">Shop</a><a href="https://www.notziestudio.com/team">Team</a>
+          <a href="https://www.notziestudio.com/contactus">Contact us</a><a href="#">FAQ (s)</a><a href="#">Partnership</a>
+        </div>
+
+        <div class="logo"><img height="78" src="https://www.notziestudio.com/web/image/website/1/logo/Notzie%20Studio?unique=c485f7a" alt=""></div>
+
+        <div class="nav-right">
+          <div class="search">
+            <input type="text" placeholder="Search...">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <button class="btn-contact">Contact Us</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Notzie Studio<br/>proudly presents</h1>
+        <p>Its first-ever thrilling storybook an unforgettable journey of mystery, suspense, and adventure!</p>
+        <button class="btn-cta">Explore! ›</button>
+      </div>
+
+      <div class="hero-media">
+        <img class="img-main" src="https://www.notziestudio.com/web/image/website.s_banner_default_image_2" alt="notzie">
+        <img class="img-small" src="https://www.notziestudio.com/web/image/website.s_banner_default_image_3" alt="notzie small">
+        <div class="quote">
+          <p>"I've never found a bookstore with such variety and charm. Every visit feels like uncovering a hidden treasure!"</p>
+          <div class="q-row">
+            <div class="avatar"><img class="roma" src="romario.jpg" alt=""></div>
+            <div>
+              <strong>ROMARIO X</strong><br>
+              <span style="color:#757a80"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestsellers -->
+  <section class="bestsellers">
+    <div class="container">
+      <h2>Our bestsellers of the moment</h2>
+      <p>Finely hand-picked by our most avid readers</p>
+
+      <div class="poster-grid">
+        <div class="poster">
+          <div class="num">02</div>
+          <img src="https://www.notziestudio.com/web/image/963-a15b5261/S99qkNhDT5ucgfe8yPv4rg.webp" alt="">
+        </div>
+        <div class="poster">
+          <div class="num">01</div>
+          <img src="https://www.notziestudio.com/web/image/877-9304ede3/Untitled93_20241231120758%5B1%5D.png" alt="">
+        </div>
+        <div class="poster">
+          <div class="num">03</div>
+          <img src="https://www.notziestudio.com/web/image/963-a15b5261/S99qkNhDT5ucgfe8yPv4rg.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA dark band -->
+  <section class="container">
+    <div class="cta">
+      <div class="row">
+        <div class="copy">
+          <h3>Discover new reads,<br/>shop our bestsellers today!</h3>
+          <p>Uncover hidden gems, indulge in literary adventures now</p>
+          <button class="btn-cta">Shop! ›</button>
+        </div>
+        <img class="img-right" src="https://www.notziestudio.com/web/image/website.s_cta_box_default_image" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot-grid">
+      <div>
+        <h4>Useful Links</h4>
+        <div class="foot-links">
+          <a href="#">Home</a><a href="#">Shop</a><a href="#">Team</a>
+          <a href="#">Contact Us</a><a href="#">FAQ (s)</a><a href="#">Policy</a><a href="#">T&amp;C</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>About us</h4>
+        <p>We are a team of book enthusiasts dedicated to enriching lives through the power of stories and knowledge. Our mission is to connect readers with the books they love and need, making the joy of reading accessible to everyone.</p>
+        <p style="margin-top:10px">Our platform is designed to cater to book lovers, from casual readers to avid collectors, helping them discover, explore, and purchase books effortlessly. Whether you're seeking timeless classics, the latest bestsellers, or niche publications, we’re here to make your reading journey seamless and enjoyable.</p>
+      </div>
+
+      <div>
+        <h4>Connect with us</h4>
+        <div class="foot-links">
+          <a href="#">Contact us</a>
+          <a href="mailto:info.sujixd69@gmail.com">info.sujixd69@gmail.com</a>
+          <a href="tel:+919234338013">+91 9234338013</a>
+        </div>
+        <div class="socials">
+          <div class="chip">a</div>
+          <div class="chip">f</div>
+          <div class="chip">⌂</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
